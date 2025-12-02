@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.MenzhenfuwuDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.MenzhenfuwuEntity" id="menzhenfuwuMap">
+        <result property="yonghuzhanghao" column="yonghuzhanghao"/>
+        <result property="yonghuxingming" column="yonghuxingming"/>
+        <result property="cunzumingcheng" column="cunzumingcheng"/>
+        <result property="cunming" column="cunming"/>
+        <result property="menzhenshijian" column="menzhenshijian"/>
+        <result property="shifoumanbing" column="shifoumanbing"/>
+        <result property="shifougaoweirenqun" column="shifougaoweirenqun"/>
+        <result property="zhengzhuangmiaoshu" column="zhengzhuangmiaoshu"/>
+        <result property="yizhujianyi" column="yizhujianyi"/>
+        <result property="gonghao" column="gonghao"/>
+        <result property="xingming" column="xingming"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.MenzhenfuwuView" >
+
+		SELECT  menzhenfuwu.* FROM menzhenfuwu  menzhenfuwu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.MenzhenfuwuView" >
+		SELECT * FROM menzhenfuwu  menzhenfuwu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.CunxinxiDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.CunxinxiEntity" id="cunxinxiMap">
+        <result property="cunming" column="cunming"/>
+        <result property="fuzeren" column="fuzeren"/>
+        <result property="lianxifangshi" column="lianxifangshi"/>
+        <result property="cunweidizhi" column="cunweidizhi"/>
+        <result property="cunzushu" column="cunzushu"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.CunxinxiView" >
+
+		SELECT  cunxinxi.* FROM cunxinxi  cunxinxi 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.CunxinxiView" >
+		SELECT * FROM cunxinxi  cunxinxi <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>
